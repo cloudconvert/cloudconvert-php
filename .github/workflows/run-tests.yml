@@ -13,6 +13,8 @@ jobs:
     
     strategy:
       fail-fast: false
+      # Integration tests hit the CloudConvert sandbox, which rejects too many concurrent jobs
+      max-parallel: 2
       matrix:
         php: ["8.5", "8.4", "8.3", "8.2", "8.1", "8.0", "7.4"]
 
