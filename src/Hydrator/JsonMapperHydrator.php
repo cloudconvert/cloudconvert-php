@@ -26,6 +26,10 @@ class JsonMapperHydrator implements HydratorInterface
     {
         $this->jsonMapper = new JsonMapper();
         $this->jsonMapper->bIgnoreVisibility = true;
+        // jsonmapper v5+ enables strict object checking by default, which rejects
+        // date strings for \DateTimeImmutable properties instead of passing them
+        // to the constructor.
+        $this->jsonMapper->bStrictObjectTypeChecking = false;
     }
 
 
